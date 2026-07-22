@@ -12,8 +12,12 @@ RUN set -ex \
         libzip-dev \
         libpng-dev \
         icu-dev \
+        $PHPIZE_DEPS \
     \
     && docker-php-ext-install pdo pdo_pgsql zip bcmath intl gd opcache \
+    \
+    && pecl install redis \
+    && docker-php-ext-enable redis \
     \
     && apk del .build-deps
 
